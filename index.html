@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I progetti del Prof. Boldrini</title>
+<meta name="description" content="Giochi didattici, presentazioni interattive e strumenti per la scuola media Gentile, a cura del Prof. Boldrini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: bacheca di classe ordinata e vivace, frasi brevi
+   IDEA: un quaderno di lavori, una scheda colorata per ogni progetto
+   PICTURE: griglia di schede con bollino di materia e pulsante grande
+   COLOUR and TYPE: carta chiara, blu notte, giallo evidenziatore; Sora + Nunito
+   LAYOUT: intestazione, ricerca e filtri, griglia per materia */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#0e1324);--card:light-dark(#ffffff,#161d36);--ink:light-dark(#14182b,#eef1ff);--soft:light-dark(#545a70,#b8c1e6);--line:light-dark(#e3e1d8,#2b3870);--acc:light-dark(#1f3fb8,#7fa0ff);--hi:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Trebuchet MS,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{background:light-dark(#14182b,#0a0e1d);color:#eef1ff}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:clamp(28px,4vw,48px)}
+header.top h1{font-size:clamp(32px,5vw,52px)}
+header.top h1 mark{background:none;color:var(--hi)}
+header.top p{color:#b8c1e6;margin:.6em 0 0;max-width:60ch}
+.count{font-family:Sora,sans-serif;text-align:right;color:#b8c1e6}
+.count b{display:block;font-size:clamp(40px,6vw,64px);color:var(--hi);line-height:1}
+@media(max-width:600px){header.top .wrap{grid-template-columns:minmax(0,1fr)}.count{text-align:left}}
+</style>
+<header class="top"><div class="wrap">
+<div>
+<h1>I progetti del <mark>Prof. Boldrini</mark></h1>
+<p>Giochi didattici, presentazioni interattive e strumenti per la scuola media Gentile. Tocca una scheda per aprire il progetto, alla LIM o sul tablet.</p>
+</div>
+<div class="count" aria-live="polite"><b id="n">–</b>progetti online</div>
+</div></header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.tools input{flex:1 1 260px;font:inherit;font-size:16px;padding:.7em 1em;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.tools input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;font-weight:700;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:.4em 1em;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+section.cat{margin-bottom:34px}
+section.cat h2{font-size:26px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+section.cat h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--c,#1f3fb8)}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.card .meta{font-size:13px;color:var(--soft)}
+.card .acts{display:flex;gap:8px;align-items:center;margin-top:4px}
+.card .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800}
+.card .code{font-size:14px}
+.note{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
+.empty{color:var(--soft);padding:30px 0}
+</style>
+<main class="wrap">
+<div class="tools">
+<input id="q" type="search" placeholder="Cerca un progetto (es. Keplero, proporzioni, posti)…" aria-label="Cerca un progetto">
+<div class="chips" id="chips" role="group" aria-label="Filtra per materia"></div>
+</div>
+<div id="list"><p class="empty">Carico i progetti…</p></div>
+<p class="note" id="note">Questa pagina si aggiorna da sola: ogni nuovo progetto pubblicato con GitHub Pages compare qui automaticamente. Per nascondere un progetto aggiungi al suo repository il topic <code>nascosto</code>.</p>
+</main>
+
+<script>
+{
+const USER='profbold',KEY='pb-repos-v1';
+const CATS=[['scienze','Scienze','#1f9d6b'],['matematica','Matematica','#1f3fb8'],['stem','Laboratorio STEM','#d9480f'],['scuola','Scuola e strumenti','#8a3ffc'],['altro','Altri progetti','#6b7280']];
+/* nomi e descrizioni di partenza: valgono solo se il repository non ha una descrizione propria */
+const KNOWN={
+'solare':['Sistema solare, stelle e Universo','Presentazione interattiva per la LIM: pianeti, leggi di Keplero, stelle, galassie, Big Bang e teorie alternative, con quiz.','scienze'],
+'solarsystem':['The Solar System and Kepler’s laws','Versione in inglese della presentazione interattiva sul Sistema solare.','scienze'],
+'etologia':['Etologi in classe','Lavoro di gruppo sul comportamento animale, con pagina interattiva per la LIM.','scienze'],
+'uovo':['Proteggi l’uovo!','La sfida dell’egg drop: fisica dell’impatto con simulatore 3D.','stem'],
+'proporzioni-a-squadre':['Banco di Prova','Sfida a squadre sulle proporzioni, da proiettare alla LIM.','matematica'],
+'algebra-dungeon-tablet':['Algebra Dungeon (tablet)','Dungeon crawler su monomi e polinomi, versione per tablet.','matematica'],
+'algebra-dungeon':['Algebra Dungeon','Dungeon crawler su monomi e polinomi.','matematica'],
+'propodungeon':['Cripta dei Numeri Rotti','Dungeon crawler su frazioni e proporzioni.','matematica'],
+'kepler-geometria':['Kepler-7','Escape room su un’astronave: teorema di Pitagora e poligoni regolari.','matematica'],
+'boldrillion':['BOLDRILLION','Quiz a squadre per la LIM: fisica, genetica, Keplero, algebra e cultura generale.','scienze'],
+'posti3d':['Posti in classe','Generatore interattivo della disposizione dei banchi, per PC e smartphone.','scuola'],
+'gentilesim':['Open day Gentile','Presentazione interattiva della scuola media Gentile per gli open day.','scuola'],
+'gentile':['Gentile','Progetto per la scuola media Gentile.','scuola'],
+'orientamento':['Orientamento','Materiale per l’orientamento.','scuola'],
+'cassaforte':['Cassaforte','Gioco a enigmi.','altro']};
+const FALLBACK=Object.keys(KNOWN).map(k=>({name:k,has_pages:true,description:'',topics:[],pushed_at:''}));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=n=>n.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
+const catOf=r=>{const t=(r.topics||[]).map(x=>x.toLowerCase());const c=CATS.find(([k])=>t.includes(k));if(c)return c[0];const k=KNOWN[r.name.toLowerCase()];return k?k[2]:'altro'};
+const fmtDate=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':'Aggiornato il '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})};
+let repos=[],cat='tutti';
+const norm=list=>list.filter(r=>r.has_pages&&!r.fork&&r.name.toLowerCase()!==USER+'.github.io'&&!(r.topics||[]).map(x=>x.toLowerCase()).includes('nascosto'))
+.map(r=>{const k=KNOWN[r.name.toLowerCase()];return{name:r.name,title:k?k[0]:pretty(r.name),desc:r.description||(k?k[1]:''),cat:catOf(r),date:r.pushed_at,url:r.homepage&&/^https:\/\//.test(r.homepage)?r.homepage:`https://${USER}.github.io/${encodeURIComponent(r.name)}/`,code:`https://github.com/${USER}/${encodeURIComponent(r.name)}`}})
+.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q');
+const render=()=>{const s=q.value.trim().toLowerCase();
+const vis=repos.filter(r=>(cat==='tutti'||r.cat===cat)&&(!s||(r.title+' '+r.desc+' '+r.name).toLowerCase().includes(s)));
+document.getElementById('n').textContent=repos.length;
+const used=CATS.filter(([k])=>repos.some(r=>r.cat===k));
+chips.innerHTML=[['tutti','Tutti']].concat(used).map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${esc(l)}</button>`).join('');
+if(!vis.length){list.innerHTML='<p class="empty">Nessun progetto trovato.</p>';return}
+list.innerHTML=CATS.filter(([k])=>vis.some(r=>r.cat===k)).map(([k,l,c])=>`<section class="cat"><h2><i style="background:${c}"></i>${esc(l)}</h2><div class="grid">${vis.filter(r=>r.cat===k).map(r=>`<article class="card" style="--c:${c}"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="meta">${esc(fmtDate(r.date))}</div><div class="acts"><a class="go" href="${esc(r.url)}">Apri</a><a class="code" href="${esc(r.code)}">codice</a></div></article>`).join('')}</div></section>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render()});
+q.addEventListener('input',render);
+let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+repos=norm(cached&&cached.list||FALLBACK);render();
+fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`,{headers:{Accept:'application/vnd.github+json'}})
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+.then(d=>{if(!Array.isArray(d))return;repos=norm(d);render();try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),list:d.map(r=>({name:r.name,has_pages:r.has_pages,fork:r.fork,description:r.description,topics:r.topics,pushed_at:r.pushed_at,homepage:r.homepage}))}))}catch(e){}})
+.catch(()=>{document.getElementById('note').insertAdjacentHTML('afterbegin','<b>Elenco non aggiornato in questo momento</b> (GitHub non ha risposto): mostro l’ultimo elenco salvato. ')});
+}
+</script>
+</body>
+</html>
