@@ -75,6 +75,8 @@ section.cat h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
 <script>
 {
 const USER='profbold',KEY='pb-repos-v1';
+/* progetti da non mostrare (nome del repository in minuscolo) */
+const HIDE=['orientamento','algebra-dungeon'];
 const CATS=[['scienze','Scienze','#1f9d6b'],['matematica','Matematica','#1f3fb8'],['stem','Laboratorio STEM','#d9480f'],['scuola','Scuola e strumenti','#8a3ffc'],['altro','Altri progetti','#6b7280']];
 /* nomi e descrizioni di partenza: valgono solo se il repository non ha una descrizione propria */
 const KNOWN={
@@ -84,14 +86,12 @@ const KNOWN={
 'uovo':['Proteggi l’uovo!','La sfida dell’egg drop: fisica dell’impatto con simulatore 3D.','stem'],
 'proporzioni-a-squadre':['Banco di Prova','Sfida a squadre sulle proporzioni, da proiettare alla LIM.','matematica'],
 'algebra-dungeon-tablet':['Algebra Dungeon (tablet)','Dungeon crawler su monomi e polinomi, versione per tablet.','matematica'],
-'algebra-dungeon':['Algebra Dungeon','Dungeon crawler su monomi e polinomi.','matematica'],
 'propodungeon':['Cripta dei Numeri Rotti','Dungeon crawler su frazioni e proporzioni.','matematica'],
 'kepler-geometria':['Kepler-7','Escape room su un’astronave: teorema di Pitagora e poligoni regolari.','matematica'],
 'boldrillion':['BOLDRILLION','Quiz a squadre per la LIM: fisica, genetica, Keplero, algebra e cultura generale.','scienze'],
 'posti3d':['Posti in classe','Generatore interattivo della disposizione dei banchi, per PC e smartphone.','scuola'],
 'gentilesim':['Open day Gentile','Presentazione interattiva della scuola media Gentile per gli open day.','scuola'],
 'gentile':['Gentile','Progetto per la scuola media Gentile.','scuola'],
-'orientamento':['Orientamento','Materiale per l’orientamento.','scuola'],
 'cassaforte':['Cassaforte','Gioco a enigmi.','altro']};
 const FALLBACK=Object.keys(KNOWN).map(k=>({name:k,has_pages:true,description:'',topics:[],pushed_at:''}));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -99,7 +99,7 @@ const pretty=n=>n.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
 const catOf=r=>{const t=(r.topics||[]).map(x=>x.toLowerCase());const c=CATS.find(([k])=>t.includes(k));if(c)return c[0];const k=KNOWN[r.name.toLowerCase()];return k?k[2]:'altro'};
 const fmtDate=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':'Aggiornato il '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})};
 let repos=[],cat='tutti';
-const norm=list=>list.filter(r=>r.has_pages&&!r.fork&&r.name.toLowerCase()!==USER+'.github.io'&&!(r.topics||[]).map(x=>x.toLowerCase()).includes('nascosto'))
+const norm=list=>list.filter(r=>r.has_pages&&!r.fork&&r.name.toLowerCase()!==USER+'.github.io'&&!HIDE.includes(r.name.toLowerCase())&&!(r.topics||[]).map(x=>x.toLowerCase()).includes('nascosto'))
 .map(r=>{const k=KNOWN[r.name.toLowerCase()];return{name:r.name,title:k?k[0]:pretty(r.name),desc:r.description||(k?k[1]:''),cat:catOf(r),date:r.pushed_at,url:r.homepage&&/^https:\/\//.test(r.homepage)?r.homepage:`https://${USER}.github.io/${encodeURIComponent(r.name)}/`,code:`https://github.com/${USER}/${encodeURIComponent(r.name)}`}})
 .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q');
